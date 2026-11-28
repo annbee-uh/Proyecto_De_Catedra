@@ -1,0 +1,31 @@
+.logo{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 36px;
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.logo i{
+    color: var(--azul-acento);
+    transform: rotate(-15deg);
+}
+
+.logo .uno{
+    color: var(--azul-principal);
+    text-shadow: 3px 3px 0 var(--azul-sombra);
+}
+
+.logo .dos{
+    color: var(--azul-secundario);
+    text-shadow: 3px 3px 0 var(--azul-principal);
+}
+
+@media (min-width: 768px){
+    .logo{
+        font-size: 48px;
+    }
+}
