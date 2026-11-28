@@ -7,12 +7,14 @@
     --azul-secundario: #00b4d8;
     --azul-acento: #48cae4;
     --azul-tarjeta: #caf0f8;
-    --fondo: #eef6ff;
+    --fondo: #3d6ca1;
     --exito: #06d6a0;
     --celebracion: #ffd166;
     --bloqueado: #b6cde3;
     --bloqueado-texto: #5e7489;
+    --amarillo-nav: #FFF3CD;
 }
+
 
 body{
     font-family: 'Nunito', sans-serif;

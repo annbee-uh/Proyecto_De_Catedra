@@ -1,0 +1,24 @@
+.header-nav{
+    background-color: var(--amarillo-nav);
+    position: sticky;
+    z-index: 10000;
+    top: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container-azul {
+    background-color: #03045e;
+    border-radius: 20px;
+    width: 1000px;
+    margin: 0 auto;
+}
+
+.caja-puzzle{
+    background-color: var(--amarillo-nav);
+    width: 400px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+}
