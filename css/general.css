@@ -2,8 +2,8 @@
 
 :root{
     --azul-oscuro: #03045e;
-    --naranja-juego: #DE4C23;
-    --naranja-sombra: #9e2605;
+    --naranja-juego: #ff8a3d;
+    --naranja-sombra: #ff7316;
     --azul-sombra: #023e8a;
     --azul-principal: #0077b6;
     --azul-secundario: #00b4d8;
@@ -47,13 +47,13 @@ h2{
 
 .btn-juego{
     font-family: 'Nunito', sans-serif;
-    font-size: 18px;
+    font-size: 30px;
     font-weight: 700;
     min-height: 44px;
     padding: 10px 22px;
-    border-radius: 999px;
+    border-radius: 15px;
     border: none;
-    color: white;
+    color: rgb(0, 0, 0);
     background-color: var(--naranja-juego);
     cursor: pointer;
 }
