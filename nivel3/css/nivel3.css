@@ -1,0 +1,125 @@
+#juego {
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+#tablero {
+    background-color: var(--azul-tarjeta);
+    padding: 10px;
+    border: 1px solid var(--azul-secundario);
+    border-radius: 12px;
+}
+
+#tablero img {
+    width: calc(100% + 1px);
+    max-width: none;
+    margin: 0 -1px -1px 0;
+}
+
+#salto {
+    display: none;
+}
+
+.btn-redondo {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    font-size: 22px;
+}
+
+#btnRevolver {
+    width: 75%;
+}
+
+@media (min-width: 768px) {
+    #btnRevolver {
+        border-radius: 10px;
+    }
+}
+
+@media (min-width: 768px) and (orientation: portrait) {
+    #Encabezado .logo {
+        font-size: 6vw;
+    }
+
+    #Encabezado h2 {
+        font-size: 5vw;
+    }
+
+    #Encabezado .btn-redondo {
+        width: 9vw;
+        height: 9vw;
+        font-size: 4.5vw;
+    }
+
+    #juego {
+        max-width: 74vw;
+    }
+
+    #info,
+    #zona-tablero {
+        font-size: 2.8vw;
+    }
+
+    #info .btn-redondo {
+        width: 8.5vw;
+        height: 8.5vw;
+        font-size: 3.8vw;
+    }
+
+    #btnRevolver {
+        min-height: 7vw;
+        font-size: 3.5vw;
+    }
+}
+
+@media (min-width: 992px) and (orientation: landscape) {
+    #salto {
+        display: block;
+        width: 100%;
+        margin: 0;
+    }
+
+    #Encabezado h2 {
+        font-size: 36px;
+    }
+
+    #juego {
+        max-width: 120vh;
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: 55% 37%;
+        grid-template-areas:
+            "tablero info"
+            "tablero boton";
+        column-gap: 8%;
+    }
+
+    #info {
+        grid-area: info;
+        align-self: end;
+        font-size: 20px;
+    }
+
+    #info .btn-redondo {
+        width: 64px;
+        height: 64px;
+        font-size: 28px;
+    }
+
+    #zona-tablero {
+        grid-area: tablero;
+        font-size: 20px;
+    }
+
+    #zona-boton {
+        grid-area: boton;
+        align-self: start;
+    }
+
+    #btnRevolver {
+        width: 100%;
+        min-height: 54px;
+        font-size: 22px;
+    }
+}
