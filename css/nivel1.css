@@ -9,10 +9,12 @@
 }
 
 .container-azul {
-    background-color: #03045e;
+    background-color: #2f5b87;
     border-radius: 20px;
-    width: 1000px;
+    max-width: 700px;
+    width: 100%;
     margin: 0 auto;
+    margin-top: 50px;
 }
 
 .caja-puzzle{
@@ -21,4 +23,23 @@
     max-width: 100%;
     aspect-ratio: 1 / 1;
     border-radius: 10px;
+}
+
+.panel-info{
+    align-items;
+    color: white
+}
+
+.titulo-panel{
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.titulo-panel2{
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.btn-juego:first-of-type{
+    margin-top: 100px;
 }

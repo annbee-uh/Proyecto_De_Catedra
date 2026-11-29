@@ -1,0 +1,9 @@
+.container-azul{
+    flex-direction: column;
+}
+
+.caja-puzzle{
+    order: -1;
+    width: 100%;
+    max-width: 500px;
+}
