@@ -1,0 +1,87 @@
+@import url("https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700&display=swap");
+
+:root{
+    --azul-oscuro: #03045e;
+    --naranja-juego: #ff8a3d;
+    --naranja-sombra: #ff7316;
+    --azul-sombra: #023e8a;
+    --azul-principal: #0077b6;
+    --azul-secundario: #00b4d8;
+    --azul-acento: #48cae4;
+    --azul-tarjeta: #caf0f8;
+    --fondo: #3d6ca1;
+    --fondo-claro: #eef7fe;
+    --exito: #06d6a0;
+    --celebracion: #ffd166;
+    --bloqueado: #b6cde3;
+    --bloqueado-texto: #5e7489;
+    --amarillo-nav: #FFF3CD;
+}
+
+
+body{
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: var(--azul-oscuro);
+    background-color: var(--fondo);
+}
+
+
+
+h1, h2, h3{
+    font-family: 'Lilita One', sans-serif;
+    color: var(--azul-principal);
+}
+
+h1{
+    font-size: 26px;
+}
+
+h2{
+    font-size: 22px;
+    color: var(--azul-sombra);
+}
+
+.texto-pequeno{
+    font-size: 14px;
+}
+
+.btn-juego{
+    font-family: 'Nunito', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 10px 22px;
+    border-radius: 15px;
+    border: none;
+    color: rgb(0, 0, 0);
+    background-color: var(--naranja-juego);
+    cursor: pointer;
+}
+
+.btn-juego:hover{
+    background-color: var(--naranja-sombra);
+}
+
+.btn-juego-borde{
+    background-color: white;
+    color: var(--azul-principal);
+    border: 2px solid var(--azul-principal);
+}
+
+.btn-juego-borde:hover{
+    background-color: var(--azul-tarjeta);
+}
+
+.btn-juego:disabled{
+    background-color: var(--bloqueado);
+    color: var(--bloqueado-texto);
+    border: none;
+    cursor: not-allowed;
+}
+
+@media (min-width: 768px){
+    h1{
+        font-size: 32px;
+    }
+}
