@@ -1,9 +1,11 @@
-.container-azul{
-    flex-direction: column;
+.contenedor-nivel{
+    margin-top: 16px;
 }
 
-.caja-puzzle{
-    order: -1;
-    width: 100%;
-    max-width: 500px;
+.titulo-panel{
+    font-size: 32px;
+}
+
+.progreso li{
+    width: 32px;
 }

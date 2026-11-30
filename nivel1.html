@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/general.css">
     <link rel="stylesheet" href="css/logo.css">
     <link rel="stylesheet" href="css/nivel1.css">
+    <link rel="stylesheet" href="css/tablet.css" media="(max-width: 991.98px)">
     <link rel="stylesheet" href="css/celular.css" media="(max-width: 576px)">
     <link rel="icon" href="img/Icono.png">
     <title>Nivel I</title>
@@ -17,27 +18,34 @@
 
 <body>
     <header class="header-nav">
-        <nav>
+        <nav class="w-100 d-flex justify-content-between align-items-center px-3">
+            <a href="" class="btn-icono" aria-label="Inicio"><img src="img/casa.png" alt=""></a>
             <h1 class="logo">
-
-                <i class="bi bi-puzzle-fill"></i>
+                <img src="img/logo-pieza.png" alt="">
                 <span class="uno">¡Ármalo</span>
                 <span class="dos">pues!</span>
             </h1>
+            <button class="btn-icono" aria-label="Cómo jugar"><i class="bi bi-question-lg"></i></button>
         </nav>
     </header>
     <main class="p-3">
-        <div class="container">
-            <div class="container-azul container-fluid p-3 d-flex gap-5 align-items-strech justify-content-center">
-                <div class="panel-info d-flex flex-column gap-2">
-                    <span class="titulo-panel">Rompecabezas</span>
-                    <span class="titulo-panel2">Movimientos:</span>
-                    <button class="btn-juego">Jugar</button>
-                    <button class="btn-juego btn-juego-borde">Cómo Jugar</button>
-                    <button class="btn-juego" disabled>Bloqueado</button>
-                </div>
-                <div class="caja-puzzle">
-
+        <div class="contenedor-nivel d-flex align-items-center justify-content-center gap-4 gap-lg-5">
+            <section class="panel-info">
+                <h2 class="titulo-panel">Nivel 1</h2>
+                <p class="texto-pequeno mb-2">Rompecabezas 1 de 5</p>
+                <ol class="progreso list-unstyled d-flex gap-2">
+                    <li><img src="img/pieza.png" alt="Rompecabezas actual"><span>1</span></li>
+                    <li><img src="img/pieza-candado.png" alt="Bloqueado"></li>
+                    <li><img src="img/pieza-candado.png" alt="Bloqueado"></li>
+                    <li><img src="img/pieza-candado.png" alt="Bloqueado"></li>
+                    <li><img src="img/pieza-candado.png" alt="Bloqueado"></li>
+                </ol>
+                <p class="texto-pequeno">Movimientos: 0</p>
+                <button class="btn-revolver">Revolver</button>
+            </section>
+            <div class="caja-puzzle">
+                <div class="tablero-puzzle">
+                    <img src="Rompecabezas_img/kirby/completa.png" alt="Kirby">
                 </div>
             </div>
         </div>

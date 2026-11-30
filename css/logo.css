@@ -9,9 +9,8 @@
     margin: 20px 0;
 }
 
-.logo i{
-    color: var(--azul-acento);
-    transform: rotate(-15deg);
+.logo img{
+    height: 1em;
 }
 
 .logo .uno{
