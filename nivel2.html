@@ -6,11 +6,20 @@
         <title>Nivel 2 - ¡Ármalo pues!</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-        <link href="css/diseño.css" rel="stylesheet">
+        <link href="css/general.css" rel="stylesheet">
         <link href="css/logo.css" rel="stylesheet">
-        <link href="css/nivel2.css" rel="stylesheet">
+        <link href="css/niveles.css" rel="stylesheet">
     </head>
     <body>
+        <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
+            <div id="mensaje" class="toast burbuja" role="status" data-bs-delay="2500">
+                <div class="toast-body">
+                    <i class="bi bi-stars"></i>
+                    <span id="textoMensaje">¡Lo armaste!</span>
+                </div>
+            </div>
+        </div>
+
         <header class="barra">
             <a href="index.html" class="btn-juego btn-juego-borde btn-icono">
                 <i class="bi bi-house-fill"></i>
@@ -26,10 +35,10 @@
         </header>
 
         <main class="zona">
-             <h2 id="titulo">Nivel 2</h2>
+            <h2 id="titulo">Nivel 2</h2>
             <section class="info">
                 <p id="progreso">Rompecabezas 1 de 5</p>
-                <div class="bolitas">
+                <div class="bolitas" id="bolitas">
                     <button class="numero">1</button>
                     <button class="numero" disabled><i class="bi bi-lock-fill"></i></button>
                     <button class="numero" disabled><i class="bi bi-lock-fill"></i></button>
@@ -39,21 +48,17 @@
             </section>
 
             <section class="tablero">
-                <div id="juego">
-                    <img src="img/originales/1.jpg" alt="Rompecabezas 1">
-                </div>
-                <p id="movimientos" class="texto-pequeno">Movimientos: 0</p>
-                 <picture id="mosaico" hidden>
-                    <source media="(min-width: 1200px)" srcset="img/mosaico_nivel2_desktop.png">
-                    <img src="img/mosaico_nivel2_polaroid.png" alt="Los 5 rompecabezas armados">
+                <div id="juego"></div>
+                <picture id="mosaico" hidden>
+                    <source media="(min-width: 1200px)" srcset="img/nivel2/mosaico_nivel2_desktop.png">
+                    <img src="img/nivel2/mosaico_nivel2_polaroid.png" alt="Los 5 rompecabezas armados">
                 </picture>
+                <p id="movimientos" class="texto-pequeno">Movimientos: 0</p>
             </section>
 
             <section class="acciones">
-                <p id="mensaje" hidden>¡Lo armaste!</p>
                 <button id="revolver" class="btn-juego">Revolver</button>
-                <button id="siguiente" class="btn-juego" hidden>Siguiente rompecabezas</button>
-                <a id="irNivel3" href="nivel3.html" class="btn-juego btn-celebrar" hidden>Ir al nivel 3</a>
+                <a id="irNivel3" href="nivel3.html" class="btn-juego" hidden>Siguiente nivel</a>
             </section>
         </main>
 
@@ -66,7 +71,7 @@
                     </div>
                     <div class="modal-body">
                         <p>Presiona Revolver para desordenar la imagen.</p>
-                        <p>Arrastra una pieza hacia arriba o abajo para mover su columna, o hacia los lados para mover su fila.</p>
+                        <p>Arrastra una pieza encima de otra para que cambien de lugar.</p>
                         <p>Arma la imagen para pasar al siguiente rompecabezas.</p>
                     </div>
                 </div>
@@ -76,4 +81,4 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/nivel2.js"></script>
     </body>
-</html>
+</html>
