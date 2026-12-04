@@ -1,0 +1,277 @@
+.portada{
+    position: relative;
+    text-align: center;
+    padding: 24px 60px 8px;
+}
+
+.portada .logo{
+    margin: 0 0 8px;
+    font-size: 28px;
+}
+
+.btn-icono{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.ayuda{
+    position: absolute;
+    top: 12px;
+    right: 16px;
+}
+
+.menu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 16px 16px 32px;
+}
+
+.jugador{
+    width: 100%;
+    text-align: center;
+}
+
+.jugador label{
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 22px;
+    color: var(--azul-sombra);
+}
+
+.campo{
+    display: flex;
+    gap: 8px;
+}
+
+.campo input{
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 2px solid var(--azul-tarjeta);
+    border-radius: 999px;
+    font-family: 'Nunito', sans-serif;
+    color: var(--azul-oscuro);
+}
+
+.campo input:focus{
+    outline: none;
+    border-color: var(--azul-principal);
+}
+
+.campo .btn-juego{
+    font-size: 16px;
+    padding: 6px 18px;
+}
+
+.aviso{
+    margin: 8px 0 0;
+}
+
+.subtitulo{
+    margin: 12px 0 0;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 22px;
+    color: var(--azul-sombra);
+}
+
+.niveles{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+.tarjeta{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: 20px;
+    border: 2px solid var(--azul-tarjeta);
+    background-color: white;
+}
+
+.icono{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 26px;
+    color: white;
+    background-color: var(--azul-principal);
+}
+
+.datos{
+    flex: 1;
+    min-width: 0;
+}
+
+.datos h2{
+    margin: 0;
+}
+
+.datos p{
+    margin: 0;
+}
+
+.tarjeta .btn-juego{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    min-height: 40px;
+    padding: 6px 14px;
+}
+
+.bloqueada{
+    background-color: #f3f7fb;
+}
+
+.bloqueada .icono{
+    background-color: var(--bloqueado);
+    color: var(--bloqueado-texto);
+}
+
+.bloqueada h2,
+.bloqueada p{
+    color: var(--bloqueado-texto);
+}
+
+.btn-juego:focus-visible{
+    outline: 3px solid var(--azul-acento);
+    outline-offset: 2px;
+}
+
+.btn-juego:focus:not(:focus-visible){
+    outline: none;
+}
+
+@media (min-width: 768px){
+    .portada{
+        padding: 40px 80px 8px;
+    }
+
+    .portada .logo{
+        font-size: 64px;
+    }
+
+    .btn-icono{
+        width: 56px;
+        height: 56px;
+        min-height: 56px;
+        font-size: 22px;
+    }
+
+    .ayuda{
+        top: 20px;
+        right: 40px;
+    }
+
+    .menu{
+        max-width: 620px;
+        gap: 32px;
+    }
+
+    .tarjeta{
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .icono{
+        width: 68px;
+        height: 68px;
+        font-size: 34px;
+    }
+
+    .tarjeta .btn-juego{
+        font-size: 18px;
+        min-height: 46px;
+        padding: 8px 20px;
+    }
+}
+
+@media (min-width: 1200px){
+    .portada .logo{
+        font-size: 72px;
+    }
+
+    .menu{
+        max-width: 1000px;
+    }
+
+    .niveles{
+        flex-direction: row;
+        gap: 28px;
+    }
+
+    .tarjeta{
+        flex: 1;
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 20px;
+    }
+
+    .icono{
+        width: 96px;
+        height: 96px;
+        border-radius: 24px;
+        font-size: 48px;
+    }
+
+    .datos h2{
+        font-size: 30px;
+    }
+
+    .tarjeta .btn-juego{
+        width: 100%;
+        margin-top: auto;
+        min-height: 48px;
+    }
+}
+
+.pie{
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px 16px;
+    font-size: 14px;
+    color: var(--azul-sombra);
+    border-top: 2px solid var(--azul-tarjeta);
+}
+
+.pie p{
+    margin: 0 0 4px;
+}
+
+.pie .empresa{
+    font-family: 'Lilita One', sans-serif;
+    font-size: 18px;
+    color: var(--azul-principal);
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body > main{
+    flex: 1;
+}
