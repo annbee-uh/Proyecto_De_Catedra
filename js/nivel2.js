@@ -106,7 +106,7 @@ function ganar() {
     } else {
         sonidoFinal.play();
         boton.hidden = true;
-        document.getElementById("irNivel2").hidden = false;
+        document.getElementById("irNivel3").hidden = false;
         document.getElementById("juego").hidden = true;
         document.getElementById("mosaico").hidden = false;
         document.getElementById("movimientos").textContent = "¡Felicidades, completaste el nivel!";
