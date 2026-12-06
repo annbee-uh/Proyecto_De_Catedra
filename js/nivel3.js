@@ -1,3 +1,4 @@
+(function () {
 const nivel = {
     numero: 3,
     tamano: 5,
@@ -115,6 +116,9 @@ document.getElementById("revolver").addEventListener("click",
 );
 
 function ganar() {
+    if (!estaCompleto()) {
+        return;
+    }
     partida.jugando = false;
     partida.armado = true;
 
@@ -254,3 +258,4 @@ function mostrarRanking() {
 
 crearTablero();
 dibujar();
+})();
