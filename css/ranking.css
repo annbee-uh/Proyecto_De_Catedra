@@ -1,0 +1,62 @@
+#ranking {
+    width: 100%;
+    max-width: 380px;
+}
+
+#listaRanking {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#listaRanking li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: white;
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin-top: 10px;
+    box-shadow: 0 3px 0 var(--bloqueado);
+}
+
+#listaRanking li:first-child {
+    background-color: #fff0c2;
+    box-shadow: 0 3px 0 var(--celebracion);
+}
+
+.medalla {
+    width: 30px;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 22px;
+}
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--azul-principal);
+    color: white;
+    font-family: 'Lilita One', sans-serif;
+    font-size: 20px;
+}
+
+#listaRanking li:nth-child(2) .avatar { background-color: var(--azul-sombra); }
+#listaRanking li:nth-child(3) .avatar { background-color: var(--azul-secundario); }
+
+.jugador {
+    flex: 1;
+    text-align: left;
+    font-weight: 700;
+}
+
+.puntos {
+    background-color: var(--azul-tarjeta);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 700;
+}
