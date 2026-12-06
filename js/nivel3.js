@@ -189,7 +189,7 @@ document.addEventListener("pointerup", alSoltar);
 
 // ===== API: INICIO DEL RANKING =====
 
-// API: direccion del recurso "ranking" en MockAPI (cambiar TU_ID por el de su proyecto)
+// API: direccion del recurso "ranking" en MockAPI
 const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
 
 // API: envia (POST) el nombre, los movimientos y el nivel
