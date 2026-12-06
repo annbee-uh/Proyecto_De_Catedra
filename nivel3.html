@@ -9,6 +9,7 @@
         <link href="css/general.css" rel="stylesheet">
         <link href="css/logo.css" rel="stylesheet">
         <link href="css/niveles.css" rel="stylesheet">
+        <link href="css/ranking.css" rel="stylesheet">
     </head>
     <body>
         <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3">
@@ -58,6 +59,12 @@
 
             <section class="acciones">
                 <button id="revolver" class="btn-juego">Revolver</button>
+                <!-- API: INICIO lista del ranking -->
+                <div id="ranking" hidden>
+                    <h3><i class="bi bi-trophy-fill"></i>Mejores jugadores</h3>
+                    <ol id="listaRanking"></ol>
+                </div>
+                <!-- API: FIN lista del ranking -->
                 <a id="finalizar" href="index.html" class="btn-juego" hidden>Finalizar</a>
             </section>
         </main>

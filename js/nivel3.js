@@ -9,7 +9,8 @@ const partida = {
     actual: 0,
     movimientos: 0,
     jugando: false,
-    armado: false
+    armado: false,
+    total: 0 // API: movimientos sumados de los 5 rompecabezas (se agrego la coma en la linea de arriba)
 };
 
 const sonidoFinal = new Audio("sonido/completadofinal.mp3");
@@ -128,6 +129,7 @@ function ganar() {
         bootstrap.Toast.getOrCreateInstance(document.getElementById("mensaje")).show();
     } else {
         sonidoFinal.play();
+        guardarPuntaje(); // API: envia el resultado al completar el nivel
         boton.hidden = true;
         boton.hidden = true;
         document.getElementById("finalizar").hidden = false;
@@ -172,6 +174,7 @@ function alSoltar(evento) {
         if (fin.fila !== inicio.fila || fin.columna !== inicio.columna) {
             intercambiar(inicio,fin);
             partida.movimientos++;
+            partida.total++; // API: suma al total para el ranking
             document.getElementById("movimientos").textContent = "Movimientos: " + partida.movimientos;
         }
     }
@@ -183,6 +186,71 @@ function alSoltar(evento) {
 }
 document.getElementById("juego").addEventListener("pointerdown", alPresionar);
 document.addEventListener("pointerup", alSoltar);
+
+// ===== API: INICIO DEL RANKING =====
+
+// API: direccion del recurso "ranking" en MockAPI
+const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
+
+// API: envia (POST) el nombre, los movimientos y el nivel
+function guardarPuntaje() {
+    const puntaje = {
+        nombre: localStorage.getItem("jugador") || "Anónimo",
+        movimientos: partida.total,
+        nivel: nivel.numero
+    };
+    fetch(urlRanking, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(puntaje)
+    })
+        .then(res => {
+            if (!res.ok) {
+                throw new Error(res.status);
+            }
+            mostrarRanking();
+        })
+        .catch(error => console.error(error));
+}
+
+function crearTexto(clase, texto) {
+    let parte = document.createElement("span");
+    parte.className = clase;
+    parte.textContent = texto;
+    return parte;
+}
+
+// API: pide (GET) los resultados y muestra los 5 con menos movimientos
+function mostrarRanking() {
+    fetch(urlRanking)
+        .then(res => {
+            if (!res.ok) {
+                throw new Error(res.status);
+            }
+            return res.json();
+        })
+        .then(datos => {
+            let mejores = datos.filter(dato => dato.nivel === nivel.numero);
+            mejores.sort((a, b) => a.movimientos - b.movimientos);
+
+            let lista = document.getElementById("listaRanking");
+            lista.innerHTML = "";
+            let medallas = ["🥇", "🥈", "🥉", "4", "5"];
+            for (let i = 0; i < mejores.length && i < 5; i++) {
+                let item = document.createElement("li");
+                item.appendChild(crearTexto("medalla", medallas[i]));
+                item.appendChild(crearTexto("avatar", mejores[i].nombre.charAt(0).toUpperCase()));
+                item.appendChild(crearTexto("jugador", mejores[i].nombre));
+                item.appendChild(crearTexto("puntos", mejores[i].movimientos + " mov."));
+                lista.appendChild(item);
+            }
+            document.getElementById("ranking").hidden = false;
+        })
+        .catch(error => console.error(error));
+}
+
+
+// ===== API: FIN DEL RANKING =====
 
 crearTablero();
 dibujar();
