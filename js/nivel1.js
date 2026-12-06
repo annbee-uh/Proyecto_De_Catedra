@@ -1,0 +1,257 @@
+(function (){
+const nivel = {
+    numero: 1,
+    tamano: 2,
+    carpeta: "img/nivel1/",
+    siguiente: "nivel2.html"
+};
+
+const partida = {
+    actual: 0,
+    movimientos: 0,
+    jugando: false,
+    armado: false, 
+    total: 0 //Modificación 6/12/2026 API
+};
+
+const sonidoFinal = new Audio("sonido/completadofinal.mp3")
+
+
+let tablero = [];
+
+function crearTablero(){
+    tablero = [];
+    for (let f = 0; f < nivel.tamano; f++){
+        let fila = [];
+        for(let c = 0; c < nivel.tamano; c++){
+            fila.push(f * nivel.tamano + c);
+        }
+        tablero.push(fila);
+    }
+}
+
+function crearPieza(numero){
+    let pieza = document.createElement("img")
+    pieza.className = "pieza";
+    pieza.src = nivel.carpeta + "puzzle" + (partida.actual + 1) + "/pieza" + (numero + 1) +  ".png";
+    pieza.alt = "Pieza " + (numero + 1);
+    pieza.draggable = false;
+    return pieza;
+}
+
+function dibujar(){
+    let juego = document.getElementById("juego");
+    juego.innerHTML= "";
+    juego.style.gridTemplateColumns = "repeat(" + nivel.tamano + ", 1fr)";
+
+    for (let f = 0; f < nivel.tamano; f++){
+        for(let c = 0; c < nivel.tamano; c++){
+            let pieza = crearPieza(tablero[f][c]);
+                pieza.dataset.fila= f;
+                pieza.dataset.columna = c;
+                juego.appendChild(pieza);
+            
+        }
+    }
+}
+
+function estaCompleto(){
+    for (let f= 0; f < nivel.tamano; f++){
+        for (let c = 0; c < nivel.tamano; c++){
+            if( tablero[f][c] !== f*nivel.tamano + c){
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+function intercambiar (a, b){
+    let temporal = tablero[a.fila][a.columna];
+    tablero[a.fila][a.columna] = tablero[b.fila][b.columna];
+    tablero[b.fila][b.columna] = temporal;
+}
+
+function revolver(){
+    for(let i = 0; i < nivel.tamano * 10; i++){
+        let a = {
+            fila: Math.floor(Math.random() * nivel.tamano),
+            columna: Math.floor(Math.random() * nivel.tamano)
+        }
+        let b = {
+            fila: Math.floor(Math.random() * nivel.tamano),
+            columna: Math.floor(Math.random() * nivel.tamano)
+        }
+        intercambiar(a, b);
+    }
+    if (estaCompleto()){
+        revolver();
+    }
+}
+
+document.getElementById("revolver").addEventListener("click", function () {
+    if (partida.armado) {
+        siguienteRompecabezas();
+        return; 
+    }
+    revolver();
+    partida.jugando = true;
+    partida.movimientos = 0;
+    document.getElementById("movimientos").textContent = "Movimientos: 0";
+    document.getElementById("revolver").disabled = true;
+    dibujar();
+})
+
+
+function ganar(){
+    partida.jugando = false;
+    partida.armado = true;
+
+    let bolitas = document.querySelectorAll("#bolitas .numero");
+    bolitas[partida.actual].classList.add("armado");
+    bolitas[partida.actual].innerHTML = '<i class="bi bi-check-lg"></i>';
+
+    let boton  = document.getElementById("revolver");
+    if(partida.actual<4){
+        boton.disabled = false;
+        boton.textContent = "Siguiente";
+        document.getElementById("textoMensaje").textContent = "¡Lo armastes!";
+        bootstrap.Toast.getOrCreateInstance(document.getElementById("mensaje")).show();
+
+    }else{
+        sonidoFinal.play();
+        guardarPuntaje(); //Modificado 6/12/2026 Parte de la API
+        boton.hidden = true;
+        document.getElementById("irNivel2").hidden = false;
+        document.getElementById("juego").hidden = true;
+        document.getElementById("mosaico").hidden = false;
+        document.getElementById("movimientos").textContent = "¡Felicidades, completaste el nivel!";
+    }
+}
+
+function siguienteRompecabezas(){
+    partida.actual++;
+    partida.armado = false;
+    document.getElementById("progreso").textContent = "Rompecabezas " + (partida.actual + 1) + " de 5";
+    document.getElementById("revolver").textContent = "Revolver";
+
+    let bolitas = document.querySelectorAll("#bolitas .numero");
+    bolitas[partida.actual].disabled = false;
+    bolitas[partida.actual].textContent = partida.actual + 1;
+
+    crearTablero();
+    dibujar()
+}
+
+let inicio  = null;
+
+function alPresionar(evento) {
+    if (!partida.jugando){
+        return;
+    }
+    let pieza = evento.target.closest(".pieza");
+    if (!pieza){
+        return;
+    }
+    evento.preventDefault();
+    pieza.classList.add("levantada");
+    inicio = {
+        fila: Number(pieza.dataset.fila),
+        columna: Number(pieza.dataset.columna)
+    };
+}
+
+function alSoltar(evento) {
+    if (!inicio){
+        return;
+    }
+    let debajo = document.elementFromPoint(evento.clientX, evento.clientY);
+    let destino = debajo ? debajo.closest(".pieza") : null;
+
+    if(destino) {
+        let fin = {
+            fila: Number(destino.dataset.fila),
+            columna: Number(destino.dataset.columna)
+        };
+        if(fin.fila !== inicio.fila || fin.columna !== inicio.columna){
+            intercambiar(inicio, fin);
+            partida.movimientos++;
+            document.getElementById("movimientos").textContent = "Movimientos: " + partida.movimientos;
+        }
+    }
+
+    inicio = null;
+    dibujar();
+
+    if (estaCompleto()) {
+        ganar();
+    }
+}
+
+document.getElementById("juego").addEventListener("pointerdown", alPresionar);
+document.addEventListener("pointerup", alSoltar);
+
+// AGREGADO DEL API
+
+const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
+
+function guardarPuntaje(){
+    const puntaje = {
+        nombre: localStorage.getItem("jugador") || "Anónimo",
+        movimientos: partida.total,
+        nivel: nivel.numero
+    };
+    fetch(urlRanking, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(puntaje)
+    })
+        .then(res => {
+            if(!res.ok){
+                throw new Error(res.status);
+            }
+            mostrarRanking();
+        })
+        .catch(error => console.log(error));
+}
+
+function crearTexto(clase, texto){
+    let parte = document.createElement("span")
+    parte.className = clase;
+    parte.textContent = texto;
+    return parte;
+}
+
+function mostrarRanking(){
+    fetch(urlRanking)
+        .then(res => {
+            if(!res.ok) {
+                throw new Error(res.status);
+            }
+            return res.json();
+        })
+        .then(datos => {
+         let mejores = datos.filter(dato => dato.nivel === nivel.numero);
+         mejores.sort((a, b) => a.movimientos - b.movimientos);
+
+         let lista = document.getElementById("listRanking");
+         lista.innerHTML = "";
+         let medallas = ["🥇", "🥈", "🥉", "4", "5"];
+         for(let i=0; i < mejores.length && i < 5; i++){
+            let item = document.createElement("li");
+            item.appendChild(crearTexto("medalla", medallas[i]));
+            item.appendChild(crearTexto("avatar", mejores[i].nombre.charAt(0).toUpperCase()));
+            item.appendChild(crearTexto("jugador", mejores[i].nombre));
+            item.appendChild(crearTexto("puntos", mejores[i].movimientos + " mov."));
+            item.appendChild(item);         
+         
+         }
+         document.getElementById("ranking").hidden = false;
+        })
+        .catch(error => console.error(error));
+}
+
+
+crearTablero();
+dibujar();
+})();
