@@ -1,3 +1,4 @@
+(function (){
 const nivel = {
     numero: 1,
     tamano: 2,
@@ -9,7 +10,8 @@ const partida = {
     actual: 0,
     movimientos: 0,
     jugando: false,
-    armado: false
+    armado: false, 
+    total: 0 //Modificación 6/12/2026 API
 };
 
 const sonidoFinal = new Audio("sonido/completadofinal.mp3")
@@ -87,6 +89,21 @@ function revolver(){
     }
 }
 
+document.getElementById("revolver").addEventListener("click", function () {
+    if (partida.armado) {
+        siguienteRompecabezas();
+        return; 
+    }
+    revolver();
+    partida.jugando = true;
+    partida.movimientos = 0;
+    document.getElementById("movimientos").textContent = "Movimientos: 0";
+    document.getElementById("revolver").disabled = true;
+    dibujar();
+})
+
+
+
 function ganar(){
     partida.jugando = false;
     partida.armado = true;
@@ -104,6 +121,7 @@ function ganar(){
 
     }else{
         sonidoFinal.play();
+        guardarPuntaje(); //Modificado 6/12/2026 Parte de la API
         boton.hidden = true;
         document.getElementById("irNivel2").hidden = false;
         document.getElementById("juego").hidden = true;
@@ -159,6 +177,7 @@ function alSoltar(evento) {
         if(fin.fila !== inicio.fila || fin.columna !== inicio.columna){
             intercambiar(inicio, fin);
             partida.movimientos++;
+            partida.total++; //Modificacion API 6/12/2026
             document.getElementById("movimientos").textContent = "Movimientos: " + partida.movimientos;
         }
     }
@@ -174,18 +193,67 @@ function alSoltar(evento) {
 document.getElementById("juego").addEventListener("pointerdown", alPresionar);
 document.addEventListener("pointerup", alSoltar);
 
-document.getElementById("revolver").addEventListener("click", function () {
-    if (partida.armado) {
-        siguienteRompecabezas();
-        return; 
-    }
-    revolver();
-    partida.jugando = true;
-    partida.movimientos = 0;
-    document.getElementById("movimientos").textContent = "Movimientos: 0";
-    document.getElementById("revolver").disabled = true;
-    dibujar();
-})
+// AGREGADO DEL API
+
+const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
+
+function guardarPuntaje(){
+    const puntaje = {
+        nombre: localStorage.getItem("jugador") || "Anónimo",
+        movimientos: partida.total,
+        nivel: nivel.numero
+    };
+    fetch(urlRanking, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(puntaje)
+    })
+        .then(res => {
+            if(!res.ok){
+                throw new Error(res.status);
+            }
+            mostrarRanking();
+        })
+        .catch(error => console.log(error));
+}
+
+function crearTexto(clase, texto){
+    let parte = document.createElement("span")
+    parte.className = clase;
+    parte.textContent = texto;
+    return parte;
+}
+
+function mostrarRanking(){
+    fetch(urlRanking)
+        .then(res => {
+            if(!res.ok) {
+                throw new Error(res.status);
+            }
+            return res.json();
+        })
+        .then(datos => {
+         let mejores = datos.filter(dato => dato.nivel === nivel.numero);
+         mejores.sort((a, b) => a.movimientos - b.movimientos);
+
+         let lista = document.getElementById("listaRanking");
+         lista.innerHTML = "";
+         let medallas = ["🥇", "🥈", "🥉", "4", "5"];
+         for(let i=0; i < mejores.length && i < 5; i++){
+            let item = document.createElement("li");
+            item.appendChild(crearTexto("medalla", medallas[i]));
+            item.appendChild(crearTexto("avatar", mejores[i].nombre.charAt(0).toUpperCase()));
+            item.appendChild(crearTexto("jugador", mejores[i].nombre));
+            item.appendChild(crearTexto("puntos", mejores[i].movimientos + " mov."));
+            lista.appendChild(item);         
+         
+         }
+         document.getElementById("ranking").hidden = false;
+        })
+        .catch(error => console.error(error));
+}
+
 
 crearTablero();
 dibujar();
+})();
