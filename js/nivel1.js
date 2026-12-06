@@ -177,6 +177,7 @@ function alSoltar(evento) {
         if(fin.fila !== inicio.fila || fin.columna !== inicio.columna){
             intercambiar(inicio, fin);
             partida.movimientos++;
+            partida.total++; //Modificacion API 6/12/2026
             document.getElementById("movimientos").textContent = "Movimientos: " + partida.movimientos;
         }
     }
@@ -192,21 +193,6 @@ function alSoltar(evento) {
 document.getElementById("juego").addEventListener("pointerdown", alPresionar);
 document.addEventListener("pointerup", alSoltar);
 
-document.getElementById("revolver").addEventListener("click", function () {
-    if (partida.armado) {
-        siguienteRompecabezas();
-        return; 
-    }
-    revolver();
-    partida.jugando = true;
-    partida.movimientos = 0;
-    document.getElementById("movimientos").textContent = "Movimientos: 0";
-    document.getElementById("revolver").disabled = true;
-    dibujar();
-})
-
-crearTablero();
-dibujar();
 // AGREGADO DEL API
 
 const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
@@ -250,7 +236,7 @@ function mostrarRanking(){
          let mejores = datos.filter(dato => dato.nivel === nivel.numero);
          mejores.sort((a, b) => a.movimientos - b.movimientos);
 
-         let lista = document.getElementById("listRanking");
+         let lista = document.getElementById("listaRanking");
          lista.innerHTML = "";
          let medallas = ["🥇", "🥈", "🥉", "4", "5"];
          for(let i=0; i < mejores.length && i < 5; i++){
@@ -259,7 +245,7 @@ function mostrarRanking(){
             item.appendChild(crearTexto("avatar", mejores[i].nombre.charAt(0).toUpperCase()));
             item.appendChild(crearTexto("jugador", mejores[i].nombre));
             item.appendChild(crearTexto("puntos", mejores[i].movimientos + " mov."));
-            item.appendChild(item);         
+            lista.appendChild(item);         
          
          }
          document.getElementById("ranking").hidden = false;
