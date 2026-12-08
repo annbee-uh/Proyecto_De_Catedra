@@ -5,7 +5,9 @@ const nivel = {
     carpeta: "img/nivel3/piezas/",
     siguiente: "index.html"
 };
-
+if (!Progreso.puedeJugar(nivel.numero)) {
+    window.location.href = "index.html";
+}
 const partida = {
     actual: 0,
     movimientos: 0,
@@ -116,9 +118,6 @@ document.getElementById("revolver").addEventListener("click",
 );
 
 function ganar() {
-    if (!estaCompleto()) {
-        return;
-    }
     partida.jugando = false;
     partida.armado = true;
 
@@ -128,11 +127,16 @@ function ganar() {
 
     let boton = document.getElementById("revolver");
     if(partida.actual < 4) {
+        // CAMBIO 2: guarda cual rompecabezas sigue y los movimientos totales.
+        Progreso.guardarRompecabezas(nivel.numero, partida.actual + 1, partida.total);
         boton.disabled = false;
         boton.textContent = "Siguiente";
         bootstrap.Toast.getOrCreateInstance(document.getElementById("mensaje")).show();
     } else {
         sonidoFinal.play();
+        // CAMBIO 3: guarda que el nivel 3 se completo y borra el avance a medias.
+        Progreso.completarNivel(3);
+        Progreso.borrarRompecabezas(nivel.numero);
         guardarPuntaje(); // API: envia el resultado al completar el nivel
         boton.hidden = true;
         boton.hidden = true;
@@ -199,21 +203,34 @@ const urlRanking = "https://6b14b5b6aa93651fbc35fec6.mockapi.io/api/v1/ranking";
 // API: envia (POST) el nombre, los movimientos y el nivel
 function guardarPuntaje() {
     const puntaje = {
-        nombre: localStorage.getItem("jugador") || "Anónimo",
+        nombre: Progreso.obtenerJugador(), // CAMBIO 4: ya no hace falta "Anónimo"
         movimientos: partida.total,
         nivel: nivel.numero
     };
-    fetch(urlRanking, {
-        method: "POST",
+    const opciones = {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(puntaje)
-    })
+    };
+
+    fetch(urlRanking)
         .then(res => {
             if (!res.ok) {
                 throw new Error(res.status);
             }
-            mostrarRanking();
+            return res.json();
         })
+        .then(datos => {
+            let anterior = datos.find(dato => dato.nombre === puntaje.nombre && dato.nivel === puntaje.nivel);
+            if (anterior == undefined) {
+                opciones.method = "POST";
+                return fetch(urlRanking, opciones);
+            }
+            if (puntaje.movimientos < anterior.movimientos) {
+                opciones.method = "PUT";
+                return fetch(urlRanking + "/" + anterior.id, opciones);
+            }
+        })
+        .then(() => mostrarRanking())
         .catch(error => console.error(error));
 }
 
@@ -255,7 +272,25 @@ function mostrarRanking() {
 
 
 // ===== API: FIN DEL RANKING =====
+// CAMBIO 5: al abrir el nivel revisa si hay avance guardado.
+// Si lo hay, marca con check los rompecabezas armados y empieza en el que sigue.
+function restaurarAvance() {
+    let guardado = Progreso.obtenerRompecabezas(nivel.numero);
+    if (guardado.actual > 0 && guardado.actual < 5) {
+        partida.actual = guardado.actual;
+        partida.total = guardado.total;
+        let bolitas = document.querySelectorAll("#bolitas .numero");
+        for (let i = 0; i < guardado.actual; i++) {
+            bolitas[i].classList.add("armado");
+            bolitas[i].innerHTML = '<i class="bi bi-check-lg"></i>';
+        }
+        bolitas[guardado.actual].disabled = false;
+        bolitas[guardado.actual].textContent = guardado.actual + 1;
+        document.getElementById("progreso").textContent = "Rompecabezas " + (guardado.actual + 1) + " de 5";
+    }
+}
 
+restaurarAvance();
 crearTablero();
 dibujar();
 })();
