@@ -13,7 +13,7 @@ const partida = {
     movimientos: 0,
     jugando: false,
     armado: false,
-    total: 0 // API: movimientos sumados de los 5 rompecabezas (se agrego la coma en la linea de arriba)
+    total: 0 // API: movimientos sumados de los 5 rompecabezas
 };
 
 const sonidoFinal = new Audio("sonido/completadofinal.mp3");
@@ -289,7 +289,10 @@ function restaurarAvance() {
         document.getElementById("progreso").textContent = "Rompecabezas " + (guardado.actual + 1) + " de 5";
     }
 }
-
+// CAMBIO: al presionar Finalizar se cierra el jugador y el menu queda limpio.
+document.getElementById("finalizar").addEventListener("click", function () {
+    Progreso.cerrarJugador();
+});
 restaurarAvance();
 crearTablero();
 dibujar();
