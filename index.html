@@ -23,26 +23,26 @@
         </header>
 
         <main class="menu">
-              <section class="jugador">
+            <section class="jugador">
                 <label for="nombre">¿Quién juega?</label>
                 <div class="campo">
-                    <input type="text" id="nombre" placeholder="Escribe tu nombre">
-                    <button class="btn-juego">Entrar</button>
+                    <input type="text" id="nombre" placeholder="Escribe tu nombre" maxlength="20">
+                    <button class="btn-juego" id="btnEntrar">Entrar</button>
                 </div>
+                <p class="texto-pequeno aviso" id="saludo">Escribe tu nombre para empezar a jugar</p>
                 <p class="subtitulo">Elige un nivel</p>
             </section>
             <section class="niveles">
-                <article class="tarjeta">
+                <article class="tarjeta" data-nivel="1">
                     <div class="icono">1</div>
                     <div class="datos">
                         <h2>Nivel 1</h2>
                         <p>Fácil, 2x2</p>
                     </div>
-                    
-                        <button class="btn-juego" id="btnJugar" disabled>Jugar</button>
+                    <button class="btn-juego" disabled>Jugar</button>
                 </article>
 
-                <article class="tarjeta bloqueada">
+                <article class="tarjeta bloqueada" data-nivel="2">
                     <div class="icono"><i class="bi bi-lock-fill"></i></div>
                     <div class="datos">
                         <h2>Nivel 2</h2>
@@ -51,7 +51,7 @@
                     <button class="btn-juego" disabled>Bloqueado</button>
                 </article>
 
-                <article class="tarjeta bloqueada">
+                <article class="tarjeta bloqueada" data-nivel="3">
                     <div class="icono"><i class="bi bi-lock-fill"></i></div>
                     <div class="datos">
                         <h2>Nivel 3</h2>
@@ -60,7 +60,6 @@
                     <button class="btn-juego" disabled>Bloqueado</button>
                 </article>
             </section>
-
         </main>
 
         <div class="modal fade" id="ayuda">
@@ -86,5 +85,7 @@
         </footer>
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="js/progreso.js"></script>
+        <script src="js/index.js"></script>
     </body>
 </html>
